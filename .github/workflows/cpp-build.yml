@@ -1,0 +1,17 @@
+name: C++ compile check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build banking CLI with warnings
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic Bank_Management.cpp -o /tmp/bank-management
